@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CajsaPortfolio_API/CajsaPortfolio_API.csproj" />
+  <Project Path="CajsaPortfolio_Models/CajsaPortfolio_Models.csproj" />
+</Solution>
