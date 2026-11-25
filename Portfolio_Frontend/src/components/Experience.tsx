@@ -1,0 +1,43 @@
+import type { ExperienceDto } from '../types/portfolio'
+import { SectionHeading } from './SectionHeading'
+
+interface ExperienceProps {
+  experiences: ExperienceDto[]
+}
+
+export function Experience({ experiences }: ExperienceProps) {
+  return (
+    <section className="content-section page-shell" id="erfarenhet">
+      <SectionHeading
+        number="03"
+        eyebrow="Där jag har varit"
+        title="Erfarenhet"
+      />
+      {experiences.length === 0 ? (
+        <p className="empty-state">Erfarenhet läggs till här inom kort.</p>
+      ) : (
+        <div className="timeline">
+          {experiences.map((experience) => (
+            <article className="timeline-item" key={experience.id}>
+              <p className="timeline-date">
+                {experience.startYear} –{' '}
+                {experience.endYear ?? (experience.isCurrent ? 'Nu' : 'Pågående')}
+              </p>
+              <div className="timeline-content">
+                <h3>{experience.role}</h3>
+                <p className="timeline-organization">{experience.workplace}</p>
+                <p>{experience.description}</p>
+                {experience.keyLearnings && (
+                  <p className="timeline-detail">
+                    <span className="eyebrow">Med mig vidare</span>
+                    {experience.keyLearnings}
+                  </p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
