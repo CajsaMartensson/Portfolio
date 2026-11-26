@@ -9,7 +9,7 @@ export function Experience({ experiences }: ExperienceProps) {
   return (
     <section className="content-section page-shell" id="erfarenhet">
       <SectionHeading
-        number="03"
+        number="04"
         eyebrow="Där jag har varit"
         title="Erfarenhet"
       />

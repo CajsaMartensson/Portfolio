@@ -7,6 +7,7 @@ import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
 import { Projects } from './components/Projects'
+import { Skills } from './components/Skills'
 import { getOverview } from './services/api'
 import type { OverviewResponse } from './types/portfolio'
 
@@ -63,6 +64,7 @@ function App() {
         <Hero profile={profileInfo} />
         <About profile={profileInfo} />
         <Projects projects={projects} />
+        <Skills />
         <Experience experiences={experiences} />
         <Education educations={educations} />
         <Contact profile={profileInfo} />

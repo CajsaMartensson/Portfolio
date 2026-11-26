@@ -5,8 +5,9 @@ interface NavbarProps {
 }
 
 const navigationLinks = [
-  { label: 'Om mig', href: '#om-mig' },
+  { label: 'Lär känna mig', href: '#om-mig' },
   { label: 'Projekt', href: '#projekt' },
+  { label: 'Kompetenser', href: '#kompetenser' },
   { label: 'Erfarenhet', href: '#erfarenhet' },
   { label: 'Utbildning', href: '#utbildning' },
   { label: 'Kontakt', href: '#kontakt' },

@@ -6,33 +6,6 @@ interface AboutProps {
   profile: ProfileInfoDto
 }
 
-const skillCategories = [
-  {
-    name: 'Backend',
-    skills: ['C#', '.NET', 'ASP.NET Core (MVC, WebAPI)', 'Entity Framework', 'ADO.NET'],
-  },
-  {
-    name: 'Frontend',
-    skills: ['React', 'TypeScript', 'JavaScript', 'HTML & CSS'],
-  },
-  {
-    name: 'Databaser',
-    skills: ['SQL Server'],
-  },
-  {
-    name: 'DevOps & Moln',
-    skills: ['Azure', 'Vercel', 'Docker', 'GitHub Actions', 'Git'],
-  },
-  {
-    name: 'AI',
-    skills: ['AI-integration i .NET (Gemini, Ollama)'],
-  },
-  {
-    name: 'Arbetssätt',
-    skills: ['Agilt / Scrum'],
-  },
-]
-
 export function About({ profile }: AboutProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const [hasEnteredViewport, setHasEnteredViewport] = useState(false)
@@ -88,7 +61,9 @@ export function About({ profile }: AboutProps) {
               att skapa digitala lösningar som är genomtänkta och användbara.
             </p>
           </div>
-          <div className="lia-card about-reveal-item">
+          <div
+            className={`lia-card about-reveal-item${hasEnteredViewport ? ' is-visible' : ''}`}
+          >
             <p className="lia-status">
               <span className="lia-status-dot" aria-hidden="true" />
               Tillgänglig för LIA
@@ -111,23 +86,6 @@ export function About({ profile }: AboutProps) {
             </a>
           </div>
         </div>
-        <aside className="about-aside" aria-label="Kompetenser">
-          <div className="skills-block about-reveal-item">
-            <p className="eyebrow">Kompetenser</p>
-            <div className="skill-groups">
-              {skillCategories.map(({ name, skills: categorySkills }) => (
-                <section className="skill-category" key={name}>
-                  <h3>{name}</h3>
-                  <ul className="skill-list">
-                    {categorySkills.map((skill) => (
-                      <li key={skill}>{skill}</li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
   )
