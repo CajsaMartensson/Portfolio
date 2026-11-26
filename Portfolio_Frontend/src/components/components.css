@@ -265,7 +265,7 @@
 
 .about-content {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.65fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
   gap: clamp(3rem, 10vw, 9rem);
   margin-left: calc(3.5rem + clamp(1.5rem, 5vw, 5rem));
 }
@@ -275,6 +275,10 @@
   color: var(--color-muted);
   font-size: 0.95rem;
   line-height: 1.9;
+}
+
+.about-main {
+  min-width: 0;
 }
 
 .about-copy p {
@@ -290,11 +294,31 @@
 }
 
 .about-aside {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
   padding-top: 0.45rem;
 }
 
-.about-aside .eyebrow {
-  margin-bottom: 1.2rem;
+.skills-block > .eyebrow {
+  margin-bottom: 1.35rem;
+}
+
+.about-reveal-item {
+  opacity: 0;
+  transform: translateX(50px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-content.is-visible .about-reveal-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.about-content.is-visible .lia-card {
+  transition-delay: 160ms;
 }
 
 .skill-list,
@@ -316,17 +340,176 @@
   font-size: 0.72rem;
 }
 
-.lia-note {
+.skill-groups {
   display: grid;
-  gap: 0.5rem;
-  margin: 2.5rem 0 0;
-  color: var(--color-muted);
-  font-size: 0.78rem;
-  line-height: 1.5;
+  gap: 1.35rem;
 }
 
-.lia-note .eyebrow {
-  margin-bottom: 0.3rem;
+.skill-category h3 {
+  margin: 0 0 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.skill-category .skill-list {
+  gap: 0.5rem;
+}
+
+.about-aside .skill-list li {
+  border-color: #dedbd4;
+  padding: 0.45rem 0.75rem;
+  background: rgb(255 255 255 / 55%);
+  color: var(--color-ink);
+  font-size: 0.76rem;
+  font-weight: 400;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.about-aside .skill-list li:hover {
+  transform: translateY(-2px);
+  border-color: #c9c4b8;
+  background: #fff;
+  box-shadow: 0 0.45rem 1.2rem rgb(34 33 31 / 6%);
+}
+
+.lia-card {
+  margin-top: 2.5rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid #e5e3dd;
+  border-radius: 0.8rem;
+  background: #f5f4f0;
+}
+
+.lia-status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.2rem;
+  color: #38734e;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lia-status-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #3e9b62;
+}
+
+.lia-status-dot::after {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgb(62 155 98 / 55%);
+  border-radius: 50%;
+  content: '';
+  animation: lia-status-pulse 1.8s ease-out infinite;
+}
+
+@keyframes lia-status-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+.lia-card-title {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.lia-completed {
+  margin: 0 0 1.25rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid #dedbd4;
+  border-bottom: 1px solid #dedbd4;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.lia-completed span:first-child {
+  color: #38734e;
+  font-weight: 700;
+}
+
+.lia-next {
+  padding-block: 0.25rem 0.2rem;
+}
+
+.lia-next h4 {
+  margin: 0 0 0.8rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.lia-next p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.lia-contact-link {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 0.3rem;
+  padding: 0.7rem 1rem;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    gap 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.lia-contact-link:hover {
+  gap: 0.75rem;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .lia-status-dot::after {
+    animation: none;
+  }
 }
 
 .empty-projects {
