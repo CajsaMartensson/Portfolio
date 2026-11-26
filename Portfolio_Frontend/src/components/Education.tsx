@@ -9,7 +9,7 @@ export function Education({ educations }: EducationProps) {
   return (
     <section className="content-section page-shell" id="utbildning">
       <SectionHeading
-        number="04"
+        number="05"
         eyebrow="Kunskap & nyfikenhet"
         title="Utbildning"
       />

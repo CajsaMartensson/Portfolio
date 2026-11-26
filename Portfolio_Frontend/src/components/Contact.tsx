@@ -10,7 +10,7 @@ export function Contact({ profile }: ContactProps) {
     <section className="contact-section" id="kontakt">
       <div className="page-shell">
         <SectionHeading
-          number="05"
+          number="06"
           eyebrow="Nästa steg"
           title="Ska vi skapa något tillsammans?"
           description="Jag söker LIA och är alltid nyfiken på meningsfulla samarbeten och framtida uppdrag. Hör gärna av dig."
