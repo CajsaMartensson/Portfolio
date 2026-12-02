@@ -21,11 +21,6 @@ export function Contact({ profile }: ContactProps) {
             <strong>{profile.email}</strong>
             <span aria-hidden="true">↗</span>
           </a>
-          <a href={`tel:${profile.phone}`}>
-            <span>Telefon</span>
-            <strong>{profile.phone}</strong>
-            <span aria-hidden="true">↗</span>
-          </a>
           <a href={profile.linkedInUrl} target="_blank" rel="noreferrer">
             <span>LinkedIn</span>
             <strong>Hitta mig på LinkedIn</strong>
@@ -33,9 +28,24 @@ export function Contact({ profile }: ContactProps) {
           </a>
           <a href={profile.gitHubUrl} target="_blank" rel="noreferrer">
             <span>GitHub</span>
-            <strong>Se vad jag bygger</strong>
+            <strong>Se vad jag bygger på GitHub</strong>
             <span aria-hidden="true">↗</span>
           </a>
+          <div className="contact-location">
+            <span className="contact-location-label">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                focusable="false"
+              >
+                <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                <circle cx="12" cy="10" r="2.25" />
+              </svg>
+              OMRÅDE
+            </span>
+            <strong>Halland, Göteborgsområdet &amp; Hybrid</strong>
+          </div>
         </div>
       </div>
     </section>

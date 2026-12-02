@@ -214,11 +214,6 @@ namespace CajsaPortfolio_API.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<string>("Phone")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -240,7 +235,6 @@ namespace CajsaPortfolio_API.Migrations
                             LiaPeriod2 = "v. 8 2027 – v. 17 2027",
                             LinkedInUrl = "https://linkedin.com/in/cajsa-mårtensson",
                             Location = "Varberg, Sverige",
-                            Phone = "+46766515380",
                             Title = "Systemutvecklare .NET Student"
                         });
                 });

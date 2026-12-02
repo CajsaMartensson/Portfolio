@@ -18,9 +18,6 @@ public class ProfileInfo
     [Required, EmailAddress, MaxLength(320)]
     public required string Email { get; set; }
 
-    [Required, Phone, MaxLength(50)]
-    public required string Phone { get; set; }
-
     [Required, MaxLength(200)]
     public required string Location { get; set; }
 

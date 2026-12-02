@@ -28,7 +28,6 @@ public class AppDbContext : DbContext
             Title = "Systemutvecklare .NET Student",
             Bio = "Studerar till systemutvecklare med inriktning .NET på Campus Varberg och söker LIA. Har tidigare bakgrund som sjuksköterska på akuten och brinner för kombinationen av problemlösning och att bygga robusta system som gör verklig nytta.",
             Email = "cajsa.maartensson@gmail.com",
-            Phone = "+46766515380",
             Location = "Varberg, Sverige",
             LinkedInUrl = "https://linkedin.com/in/cajsa-mårtensson",
             GitHubUrl = "https://github.com/CajsaMartensson",
