@@ -6,6 +6,17 @@ interface ExperienceProps {
 }
 
 export function Experience({ experiences }: ExperienceProps) {
+  const sortedExperiences = [...experiences].sort((a, b) => {
+    const aIsOngoing = a.endYear === null
+    const bIsOngoing = b.endYear === null
+
+    if (aIsOngoing !== bIsOngoing) {
+      return aIsOngoing ? -1 : 1
+    }
+
+    return b.startYear - a.startYear
+  })
+
   return (
     <section className="content-section page-shell" id="erfarenhet">
       <SectionHeading
@@ -17,7 +28,7 @@ export function Experience({ experiences }: ExperienceProps) {
         <p className="empty-state">Erfarenhet läggs till här inom kort.</p>
       ) : (
         <div className="timeline">
-          {experiences.map((experience) => (
+          {sortedExperiences.map((experience) => (
             <article className="timeline-item" key={experience.id}>
               <p className="timeline-date">
                 {experience.startYear} –{' '}

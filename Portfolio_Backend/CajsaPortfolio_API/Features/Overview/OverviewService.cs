@@ -46,7 +46,6 @@ public class OverviewService : IOverviewService
                 Title = profileInfo.Title,
                 Bio = profileInfo.Bio,
                 Email = profileInfo.Email,
-                Phone = profileInfo.Phone,
                 Location = profileInfo.Location,
                 LinkedInUrl = profileInfo.LinkedInUrl,
                 GitHubUrl = profileInfo.GitHubUrl,

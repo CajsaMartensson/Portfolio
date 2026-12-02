@@ -23,8 +23,6 @@ public class ProfileInfoDto
 
     public required string Email { get; set; }
 
-    public required string Phone { get; set; }
-
     public required string Location { get; set; }
 
     public required string LinkedInUrl { get; set; }
