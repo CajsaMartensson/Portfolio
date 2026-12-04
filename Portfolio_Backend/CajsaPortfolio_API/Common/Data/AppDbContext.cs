@@ -35,6 +35,19 @@ public class AppDbContext : DbContext
             LiaPeriod2 = "v. 8 2027 – v. 17 2027"
         });
 
+        modelBuilder.Entity<Project>().HasData(new Project
+        {
+            Id = 1,
+            Title = "Ninja Scientists",
+            ShortDescription = "Fullstack-system utvecklat som ett agilt grupparbete med fokus på teamarbete, versionshantering, vertikal slice-arkitektur och robust databashantering i .NET.",
+            FullDescription = "Fullstack-system utvecklat som ett agilt grupparbete med fokus på teamarbete, versionshantering, vertikal slice-arkitektur och robust databashantering i .NET.",
+            Technologies = "C#, .NET 10, ASP.NET Core Web API, SQL Server, Entity Framework, Git",
+            GitHubUrl = "",
+            LiveUrl = null,
+            ImageUrl = null,
+            IsFeatured = true
+        });
+
         modelBuilder.Entity<Experience>().HasData(
             new Experience
             {
