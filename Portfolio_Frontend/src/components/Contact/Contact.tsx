@@ -1,5 +1,6 @@
-import type { ProfileInfoDto } from '../types/portfolio'
-import { SectionHeading } from './SectionHeading'
+import type { ProfileInfoDto } from '../../types/portfolio'
+import { SectionHeading } from '../SectionHeading/SectionHeading'
+import './Contact.css'
 
 interface ContactProps {
   profile: ProfileInfoDto
@@ -13,7 +14,6 @@ export function Contact({ profile }: ContactProps) {
           number="06"
           eyebrow="Nästa steg"
           title="Ska vi skapa något tillsammans?"
-          description="Jag söker LIA och är alltid nyfiken på meningsfulla samarbeten och framtida uppdrag. Hör gärna av dig."
         />
         <div className="contact-links">
           <a href={`mailto:${profile.email}`}>

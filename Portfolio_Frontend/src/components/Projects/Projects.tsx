@@ -1,5 +1,6 @@
-import type { ProjectDto } from '../types/portfolio'
-import { SectionHeading } from './SectionHeading'
+import type { ProjectDto } from '../../types/portfolio'
+import { SectionHeading } from '../SectionHeading/SectionHeading'
+import './Projects.css'
 
 interface ProjectsProps {
   projects: ProjectDto[]

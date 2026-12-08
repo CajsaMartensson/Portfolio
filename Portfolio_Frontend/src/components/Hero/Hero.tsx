@@ -1,4 +1,5 @@
-import type { ProfileInfoDto } from '../types/portfolio'
+import type { ProfileInfoDto } from '../../types/portfolio'
+import './Hero.css'
 
 interface HeroProps {
   profile: ProfileInfoDto
@@ -27,7 +28,6 @@ export function Hero({ profile }: HeroProps) {
           <p className="hero-subtitle">
             Systemutvecklare .NET @ Campus Varberg (Söker LIA)
           </p>
-          <p className="hero-background">Tidigare sjuksköterska på akuten</p>
         </div>
         <a
           className="hero-scroll-cue"

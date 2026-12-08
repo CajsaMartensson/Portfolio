@@ -22,3 +22,4 @@ export function SectionHeading({
     </div>
   )
 }
+import './SectionHeading.css'

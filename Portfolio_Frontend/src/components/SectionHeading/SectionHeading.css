@@ -1,0 +1,57 @@
+.section-heading {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  margin-bottom: clamp(3rem, 6vw, 5.25rem);
+}
+
+.section-number {
+  padding-top: 0.3rem;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 0.85rem;
+}
+
+.section-heading h2 {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.section-description {
+  max-width: 550px;
+  margin: 1.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+  .section-heading {
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .section-heading {
+    grid-template-columns: 1.8rem 1fr;
+    gap: 1rem;
+  }
+
+  .section-number {
+    font-size: 1rem;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(2.3rem, 12vw, 3.7rem);
+  }
+}

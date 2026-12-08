@@ -1,0 +1,119 @@
+.contact-section {
+  padding-block: clamp(5.5rem, 11vw, 9.5rem);
+  border-top: 1px solid var(--color-line);
+  background: #f3f1ec;
+  scroll-margin-top: 5rem;
+}
+
+.contact-section .section-heading {
+  margin-bottom: 3.5rem;
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-left: calc(3.5rem + clamp(1.5rem, 5vw, 5rem));
+  border-top: 1px solid #dedbd4;
+}
+
+.contact-links a,
+.contact-location {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid #e5e5e3;
+  text-decoration: none;
+}
+
+.contact-links a > span:first-child,
+.contact-location > span:first-child {
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-location-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.contact-location-label svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.contact-links strong {
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 400;
+}
+
+.contact-links a:first-child strong {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+.contact-location strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.8rem);
+  font-weight: 400;
+}
+
+.contact-links a > span:last-child {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  transition: transform 160ms ease;
+}
+
+.contact-links a:hover > span:last-child {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 760px) {
+  .contact-links {
+    margin-left: 3.75rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-links {
+    margin-left: 2.8rem;
+  }
+
+  .contact-links a,
+  .contact-location {
+    grid-template-columns: minmax(4.5rem, 5rem) minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+  }
+
+  .contact-links a > span:first-child,
+  .contact-location > span:first-child {
+    font-size: 0.58rem;
+  }
+
+  .contact-links strong {
+    font-size: clamp(1rem, 4vw, 1.4rem);
+  }
+
+  .contact-location strong {
+    font-size: clamp(0.95rem, 3.8vw, 1.3rem);
+  }
+
+  .contact-links a > span:last-child {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
