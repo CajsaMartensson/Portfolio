@@ -7,11 +7,16 @@ interface ExperienceProps {
 
 export function Experience({ experiences }: ExperienceProps) {
   const sortedExperiences = [...experiences].sort((a, b) => {
-    const aIsOngoing = a.endYear === null
-    const bIsOngoing = b.endYear === null
+    const aIsOngoing = a.isCurrent || a.endYear === null
+    const bIsOngoing = b.isCurrent || b.endYear === null
 
     if (aIsOngoing !== bIsOngoing) {
       return aIsOngoing ? -1 : 1
+    }
+
+    const endYearDifference = (b.endYear ?? Infinity) - (a.endYear ?? Infinity)
+    if (endYearDifference !== 0) {
+      return endYearDifference
     }
 
     return b.startYear - a.startYear
