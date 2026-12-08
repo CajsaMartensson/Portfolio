@@ -1,5 +1,9 @@
 using CajsaPortfolio_API.Common.Data;
+using CajsaPortfolio_API.Features.Educations;
+using CajsaPortfolio_API.Features.Experiences;
 using CajsaPortfolio_API.Features.Overview;
+using CajsaPortfolio_API.Features.Profile;
+using CajsaPortfolio_API.Features.Projects;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,10 +21,17 @@ builder.Services.AddCors(options =>
     });
 });
 builder.Services.AddScoped<IOverviewService, OverviewService>();
+builder.Services.AddScoped<IProfileService, ProfileService>();
+builder.Services.AddScoped<IProjectsService, ProjectsService>();
+builder.Services.AddScoped<IExperiencesService, ExperiencesService>();
+builder.Services.AddScoped<IEducationsService, EducationsService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.CustomSchemaIds(type => type.FullName ?? type.Name);
+});
 
 var app = builder.Build();
 
