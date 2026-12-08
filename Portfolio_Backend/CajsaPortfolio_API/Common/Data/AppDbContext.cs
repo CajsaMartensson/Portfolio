@@ -39,9 +39,9 @@ public class AppDbContext : DbContext
         {
             Id = 1,
             Title = "Ninja Scientists",
-            ShortDescription = "Fullstack-system utvecklat som ett agilt grupparbete med fokus på teamarbete, versionshantering, vertikal slice-arkitektur och robust databashantering i .NET.",
-            FullDescription = "Fullstack-system utvecklat som ett agilt grupparbete med fokus på teamarbete, versionshantering, vertikal slice-arkitektur och robust databashantering i .NET.",
-            Technologies = "C#, .NET 10, ASP.NET Core Web API, SQL Server, Entity Framework, Git",
+            ShortDescription = "Fullstackprojekt utvecklat som ett agilt grupparbete med fokus på teamarbete och versionshantering. Byggt med C#, TypeScript och React, och driftsatt i Azure.",
+            FullDescription = "Fullstackprojekt utvecklat som ett agilt grupparbete med fokus på teamarbete och versionshantering. Byggt med C#, TypeScript och React, och driftsatt i Azure.",
+            Technologies = "C#, .NET, TypeScript, React, Azure, SQL Server, Git",
             GitHubUrl = "",
             LiveUrl = null,
             ImageUrl = null,
