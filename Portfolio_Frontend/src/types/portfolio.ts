@@ -42,10 +42,3 @@ export interface ProjectDto {
   imageUrl: string | null
   isFeatured: boolean
 }
-
-export interface OverviewResponse {
-  profileInfo: ProfileInfoDto
-  experiences: ExperienceDto[]
-  educations: EducationDto[]
-  projects: ProjectDto[]
-}

@@ -8,18 +8,42 @@ import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
-import { getOverview } from './services/api'
-import type { OverviewResponse } from './types/portfolio'
+import {
+  getEducations,
+  getExperiences,
+  getProfile,
+  getProjects,
+} from './services/api'
+import type {
+  EducationDto,
+  ExperienceDto,
+  ProfileInfoDto,
+  ProjectDto,
+} from './types/portfolio'
+
+interface PortfolioData {
+  profile: ProfileInfoDto
+  projects: ProjectDto[]
+  experiences: ExperienceDto[]
+  educations: EducationDto[]
+}
 
 function App() {
-  const [overview, setOverview] = useState<OverviewResponse | null>(null)
+  const [portfolio, setPortfolio] = useState<PortfolioData | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
 
-    getOverview(controller.signal)
-      .then(setOverview)
+    Promise.all([
+      getProfile(controller.signal),
+      getProjects(controller.signal),
+      getExperiences(controller.signal),
+      getEducations(controller.signal),
+    ])
+      .then(([profile, projects, experiences, educations]) => {
+        setPortfolio({ profile, projects, experiences, educations })
+      })
       .catch((fetchError: unknown) => {
         if (controller.signal.aborted) {
           return
@@ -47,7 +71,7 @@ function App() {
     )
   }
 
-  if (!overview) {
+  if (!portfolio) {
     return (
       <main className="status-page" aria-live="polite">
         <p className="loading-message">Laddar portfolio...</p>
@@ -55,21 +79,21 @@ function App() {
     )
   }
 
-  const { profileInfo, experiences, educations, projects } = overview
+  const { profile, projects, experiences, educations } = portfolio
 
   return (
     <>
-      <Navbar name={profileInfo.fullName} />
+      <Navbar name={profile.fullName} />
       <main id="top">
-        <Hero profile={profileInfo} />
-        <About profile={profileInfo} />
+        <Hero profile={profile} />
+        <About profile={profile} />
         <Projects projects={projects} />
         <Skills />
         <Experience experiences={experiences} />
         <Education educations={educations} />
-        <Contact profile={profileInfo} />
+        <Contact profile={profile} />
       </main>
-      <Footer name={profileInfo.fullName} />
+      <Footer profile={profile} />
     </>
   )
 }
