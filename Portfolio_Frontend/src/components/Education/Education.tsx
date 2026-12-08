@@ -1,5 +1,7 @@
-import type { EducationDto } from '../types/portfolio'
-import { SectionHeading } from './SectionHeading'
+import type { EducationDto } from '../../types/portfolio'
+import { SectionHeading } from '../SectionHeading/SectionHeading'
+import '../Experience/Experience.css'
+import './Education.css'
 
 interface EducationProps {
   educations: EducationDto[]

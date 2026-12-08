@@ -1,5 +1,6 @@
-import type { ExperienceDto } from '../types/portfolio'
-import { SectionHeading } from './SectionHeading'
+import type { ExperienceDto } from '../../types/portfolio'
+import { SectionHeading } from '../SectionHeading/SectionHeading'
+import './Experience.css'
 
 interface ExperienceProps {
   experiences: ExperienceDto[]

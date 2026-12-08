@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { SectionHeading } from './SectionHeading'
+import { SectionHeading } from '../SectionHeading/SectionHeading'
+import './Skills.css'
 
 const skillCategories = [
   {

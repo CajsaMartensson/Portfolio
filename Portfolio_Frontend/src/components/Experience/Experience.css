@@ -1,0 +1,86 @@
+.timeline {
+  margin-left: calc(3.5rem + clamp(1.5rem, 5vw, 5rem));
+  border-top: 1px solid var(--color-line);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: minmax(125px, 0.45fr) 1fr;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.timeline-date {
+  margin: 0.4rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.timeline-content h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.timeline-organization {
+  margin: 0 0 0.85rem;
+  color: var(--color-accent);
+  font-size: 0.82rem;
+}
+
+.timeline-content > p:not(.timeline-organization, .timeline-detail) {
+  max-width: 620px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.87rem;
+  line-height: 1.8;
+}
+
+.timeline-detail {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.timeline-detail .eyebrow {
+  margin: 0;
+  font-size: 0.6rem;
+}
+
+.empty-state {
+  margin-left: calc(3.5rem + clamp(1.5rem, 5vw, 5rem));
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .timeline,
+  .empty-state {
+    margin-left: 3.75rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .timeline,
+  .empty-state {
+    margin-left: 2.8rem;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding-block: 1.5rem;
+  }
+
+  .timeline-date {
+    margin: 0;
+  }
+}

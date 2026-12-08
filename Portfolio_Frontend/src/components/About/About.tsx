@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import type { ProfileInfoDto } from "../types/portfolio";
-import { SectionHeading } from "./SectionHeading";
+import type { ProfileInfoDto } from "../../types/portfolio";
+import { SectionHeading } from "../SectionHeading/SectionHeading";
+import "./About.css";
 
 interface AboutProps {
     profile: ProfileInfoDto;
@@ -51,8 +52,7 @@ export function About({ profile }: AboutProps) {
                 <div className="about-main">
                     <div className="about-copy">
                         <p className="large-copy">
-                            Jag tar med mig lugnet från akuten in i varje rad
-                            kod.
+                            Systemutvecklare med fokus på .NET
                         </p>
                         <p>{profile.bio}</p>
                         <p>
@@ -84,8 +84,7 @@ export function About({ profile }: AboutProps) {
                     <div className="lia-next">
                         <h4>LIA 2: v. 8 – v. 17 2027 (10 veckor)</h4>
                         <p>
-                            Söker praktikplats med sikte på examen och junior
-                            utvecklarroll juni 2027.
+                            Söker praktikplats med sikte på examen.
                         </p>
                     </div>
                     <a className="lia-contact-link" href="#kontakt">
