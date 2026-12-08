@@ -44,11 +44,9 @@ export function Projects({ projects }: ProjectsProps) {
               )}
               <div className="project-card-topline">
                 <span>Projekt {String(index + 1).padStart(2, '0')}</span>
-                {project.isFeatured && <span>Utvalt</span>}
               </div>
               <h3>{project.title}</h3>
               <p className="project-summary">{project.shortDescription}</p>
-              <p className="project-description">{project.fullDescription}</p>
               <ul className="tag-list" aria-label="Tekniker">
                 {getTechnologyTags(project.technologies).map((technology) => (
                   <li key={technology}>{technology}</li>
