@@ -130,7 +130,7 @@ namespace CajsaPortfolio_API.Migrations
                             IsCurrent = false,
                             KeyLearnings = "Stresshantering, teamarbete, problemlösning",
                             Role = "Sjuksköterska, akutmottagning",
-                            StartYear = 2023,
+                            StartYear = 2024,
                             Workplace = "Region Halland"
                         },
                         new
@@ -164,6 +164,17 @@ namespace CajsaPortfolio_API.Migrations
                             Role = "Medarbetare",
                             StartYear = 2018,
                             Workplace = "McDonald's"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "Omvårdnad och patientnära arbete på akutmottagning, parallellt med sjuksköterskeutbildningen.",
+                            EndYear = 2024,
+                            IsCurrent = false,
+                            KeyLearnings = "Patientbemötande, samarbete, att arbeta under press",
+                            Role = "Omvårdnadsassistent, akutmottagning",
+                            StartYear = 2022,
+                            Workplace = "Region Halland"
                         });
                 });
 
@@ -284,6 +295,18 @@ namespace CajsaPortfolio_API.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Projects");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            FullDescription = "Fullstackprojekt utvecklat som ett agilt grupparbete med fokus på teamarbete och versionshantering. Byggt med C#, TypeScript och React, och driftsatt i Azure.",
+                            GitHubUrl = "",
+                            IsFeatured = true,
+                            ShortDescription = "Fullstackprojekt utvecklat som ett agilt grupparbete med fokus på teamarbete och versionshantering. Byggt med C#, TypeScript och React, och driftsatt i Azure.",
+                            Technologies = "C#, .NET, TypeScript, React, Azure, SQL Server, Git",
+                            Title = "Ninja Scientists"
+                        });
                 });
 #pragma warning restore 612, 618
         }

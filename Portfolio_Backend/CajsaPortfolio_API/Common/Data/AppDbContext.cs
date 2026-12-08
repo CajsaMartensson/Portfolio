@@ -54,7 +54,7 @@ public class AppDbContext : DbContext
                 Id = 1,
                 Role = "Sjuksköterska, akutmottagning",
                 Workplace = "Region Halland",
-                StartYear = 2023,
+                StartYear = 2024,
                 EndYear = 2026,
                 IsCurrent = false,
                 Description = "Medicin och omvårdnad på akutmottagning i högt tempo.",
@@ -92,6 +92,17 @@ public class AppDbContext : DbContext
                 IsCurrent = false,
                 Description = "Stresshantering och samarbete i team.",
                 KeyLearnings = "Stresstålighet, samarbete"
+            },
+            new Experience
+            {
+                Id = 5,
+                Role = "Omvårdnadsassistent, akutmottagning",
+                Workplace = "Region Halland",
+                StartYear = 2022,
+                EndYear = 2024,
+                IsCurrent = false,
+                Description = "Omvårdnad och patientnära arbete på akutmottagning, parallellt med sjuksköterskeutbildningen.",
+                KeyLearnings = "Patientbemötande, samarbete, att arbeta under press"
             });
 
         modelBuilder.Entity<Education>().HasData(
