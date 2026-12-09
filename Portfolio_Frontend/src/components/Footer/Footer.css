@@ -18,9 +18,20 @@
   text-align: center;
 }
 
+.footer-inner .footer-about {
+  flex-basis: 100%;
+  line-height: 1.6;
+  text-align: left;
+}
+
 .footer-inner a {
   color: var(--color-ink);
   text-decoration: none;
+}
+
+.footer-about a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .back-to-top {

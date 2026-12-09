@@ -306,6 +306,16 @@ namespace CajsaPortfolio_API.Migrations
                             ShortDescription = "Fullstackprojekt utvecklat som ett agilt grupparbete med fokus på teamarbete och versionshantering. Byggt med C#, TypeScript och React, och driftsatt i Azure.",
                             Technologies = "C#, .NET, TypeScript, React, Azure, SQL Server, Git",
                             Title = "Ninja Scientists"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            FullDescription = "Mobilapp för att logga träningspass och följa min progression över tid. Byggd med React Native och Expo, med ett C#-API, Entity Framework och SQLite för lagring.",
+                            GitHubUrl = "https://github.com/CajsaMartensson/GymLog",
+                            IsFeatured = true,
+                            ShortDescription = "Mobilapp för att logga träningspass och följa min progression över tid. Byggd med React Native och Expo, med ett C#-API, Entity Framework och SQLite för lagring.",
+                            Technologies = "React Native, Expo, TypeScript, C#, .NET, Entity Framework, SQLite",
+                            Title = "GymLog"
                         });
                 });
 #pragma warning restore 612, 618
