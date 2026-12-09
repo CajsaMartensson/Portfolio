@@ -46,6 +46,17 @@ public class AppDbContext : DbContext
             LiveUrl = null,
             ImageUrl = null,
             IsFeatured = true
+        }, new Project
+        {
+            Id = 2,
+            Title = "GymLog",
+            ShortDescription = "Mobilapp för att logga träningspass och följa min progression över tid. Byggd med React Native och Expo, med ett C#-API, Entity Framework och SQLite för lagring.",
+            FullDescription = "Mobilapp för att logga träningspass och följa min progression över tid. Byggd med React Native och Expo, med ett C#-API, Entity Framework och SQLite för lagring.",
+            Technologies = "React Native, Expo, TypeScript, C#, .NET, Entity Framework, SQLite",
+            GitHubUrl = "https://github.com/CajsaMartensson/GymLog",
+            LiveUrl = null,
+            ImageUrl = null,
+            IsFeatured = true
         });
 
         modelBuilder.Entity<Experience>().HasData(
