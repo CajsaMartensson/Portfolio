@@ -16,7 +16,7 @@ export function Hero({ profile }: HeroProps) {
         className="hero-video"
         aria-hidden="true"
       >
-        <source src="/hero-bg.mp4" type="video/mp4" />
+        <source src={`${import.meta.env.BASE_URL}hero-bg.mp4`} type="video/mp4" />
       </video>
       <div className="hero-overlay" aria-hidden="true" />
       <div className="hero-inner page-shell">
